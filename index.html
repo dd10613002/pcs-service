@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蘇柏誠 Poh-Cheng Su | AI 科技專家</title>
+  <meta
+    name="description"
+    content="蘇柏誠 Po-Cheng Su，AI 科技專家與資料科學顧問，專注於數位轉型、智慧製造、LLM 應用與企業 AI 培訓。"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Segoe UI"', 'sans-serif']
+          },
+          colors: {
+            primary: '#005BAC',
+            primaryDeep: '#163A63',
+            secondary: '#00A7A0',
+            secondaryLight: '#56C3E8',
+            accent: '#F28C28',
+            neutral: '#F5F7FA',
+            neutralSoft: '#D9E2EC',
+            textMain: '#1F2937',
+            textSoft: '#4A5568'
+          },
+          boxShadow: {
+            glow: '0 20px 60px rgba(0, 91, 172, 0.18)',
+            emerald: '0 20px 60px rgba(0, 167, 160, 0.22)',
+            violet: '0 20px 60px rgba(86, 195, 232, 0.18)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* 全域視覺設定 */
+    :root {
+      --bg-grid: rgba(0, 91, 172, 0.08);
+      --line-soft: rgba(217, 226, 236, 0.92);
+      --text-main: #1f2937;
+      --text-soft: #4a5568;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.84);
+      --primary: #005bac;
+      --primary-deep: #163a63;
+      --secondary: #00a7a0;
+      --secondary-light: #56c3e8;
+      --accent: #f28c28;
+      --neutral: #f5f7fa;
+      --neutral-soft: #d9e2ec;
+      --border-glow: linear-gradient(135deg, rgba(0, 91, 172, 0.34), rgba(86, 195, 232, 0.28), rgba(0, 167, 160, 0.22));
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Segoe UI", sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(86, 195, 232, 0.18), transparent 22%),
+        radial-gradient(circle at 88% 18%, rgba(0, 91, 172, 0.12), transparent 24%),
+        radial-gradient(circle at 70% 80%, rgba(0, 167, 160, 0.10), transparent 20%),
+        linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+      pointer-events: none;
+      opacity: 0.7;
+      z-index: -3;
+    }
+
+    .display-font {
+      font-family: "Space Grotesk", "Noto Sans TC", sans-serif;
+    }
+
+    /* 柔和光暈背景 */
+    .blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(70px);
+      opacity: 0.65;
+      pointer-events: none;
+      animation: floatBlob 16s ease-in-out infinite;
+    }
+
+    .blob:nth-child(2) {
+      animation-duration: 18s;
+      animation-delay: -4s;
+    }
+
+    .blob:nth-child(3) {
+      animation-duration: 20s;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatBlob {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      33% {
+        transform: translate3d(16px, -24px, 0) scale(1.06);
+      }
+      66% {
+        transform: translate3d(-18px, 14px, 0) scale(0.96);
+      }
+    }
+
+    /* 玻璃卡片與邊框發光 */
+    .glass-card {
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background: var(--border-glow);
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .hover-lift {
+      transition:
+        transform 0.45s cubic-bezier(0.2, 1, 0.3, 1),
+        box-shadow 0.45s ease,
+        border-color 0.45s ease,
+        background-color 0.45s ease;
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 70px rgba(0, 91, 172, 0.12);
+    }
+
+    .hover-lift:hover::before {
+      opacity: 0.9;
+    }
+
+    .section-title {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 3rem;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(0, 91, 172, 0), rgba(0, 91, 172, 0.62));
+    }
+
+    /* Hero 打字機效果 */
+    .type-cursor::after {
+      content: "";
+      display: inline-block;
+      width: 1px;
+      height: 1.1em;
+      margin-left: 0.25rem;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+      vertical-align: -0.15em;
+      animation: blinkCursor 0.95s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 45% {
+        opacity: 1;
+      }
+      46%, 100% {
+        opacity: 0;
+      }
+    }
+
+    /* CTA 按鈕與文字切換 */
+    .cta-button {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .cta-button::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle, rgba(242, 140, 40, 0.24), transparent 52%);
+      transform: scale(0.7);
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      z-index: -1;
+    }
+
+    .cta-button:hover::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cta-label,
+    .cta-status {
+      transition: transform 0.35s ease, opacity 0.35s ease, color 0.35s ease;
+    }
+
+    .cta-status {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translateY(10px);
+      color: #b45309;
+    }
+
+    .cta-button:hover {
+      box-shadow: 0 22px 60px rgba(242, 140, 40, 0.26);
+    }
+
+    .cta-button:hover .cta-label {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    .cta-button:hover .cta-status {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 數字成就動畫 */
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Timeline 視覺 */
+    .timeline-line {
+      position: absolute;
+      left: 1rem;
+      top: 1.75rem;
+      bottom: 1.75rem;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(0, 91, 172, 0.44), rgba(86, 195, 232, 0.2), rgba(0, 167, 160, 0.28));
+    }
+
+    /* 品牌色票覆寫：將既有 Tailwind utility 對應到新色票 */
+    .text-blue-600,
+    .text-blue-700,
+    .text-blue-800 {
+      color: var(--primary) !important;
+    }
+
+    .text-violet-600,
+    .text-violet-700,
+    .text-sky-700,
+    .text-cyan-400 {
+      color: var(--secondary) !important;
+    }
+
+    .text-emerald-500,
+    .text-emerald-600,
+    .text-emerald-700 {
+      color: var(--accent) !important;
+    }
+
+    .bg-blue-600,
+    .bg-blue-700 {
+      background-color: var(--primary) !important;
+    }
+
+    .bg-violet-600 {
+      background-color: var(--secondary) !important;
+    }
+
+    .bg-emerald-400,
+    .bg-emerald-500 {
+      background-color: var(--accent) !important;
+    }
+
+    .bg-blue-50,
+    .bg-indigo-50 {
+      background-color: rgba(0, 91, 172, 0.07) !important;
+    }
+
+    .bg-violet-50,
+    .bg-sky-50,
+    .bg-cyan-50 {
+      background-color: rgba(86, 195, 232, 0.14) !important;
+    }
+
+    .bg-emerald-50,
+    .bg-pink-50,
+    .bg-amber-50 {
+      background-color: rgba(0, 167, 160, 0.10) !important;
+    }
+
+    .border-blue-100,
+    .border-indigo-100 {
+      border-color: rgba(0, 91, 172, 0.14) !important;
+    }
+
+    .border-violet-100,
+    .border-sky-100 {
+      border-color: rgba(86, 195, 232, 0.22) !important;
+    }
+
+    .border-emerald-100,
+    .border-pink-100,
+    .border-amber-100 {
+      border-color: rgba(0, 167, 160, 0.18) !important;
+    }
+
+    .from-blue-600 {
+      --tw-gradient-from: #005bac var(--tw-gradient-from-position) !important;
+      --tw-gradient-to: rgb(0 91 172 / 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+    }
+
+    .to-violet-600,
+    .to-violet-700,
+    .via-violet-500 {
+      --tw-gradient-to: #00a7a0 var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), #56c3e8 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+    }
+
+    .from-emerald-500,
+    .via-emerald-500,
+    .to-emerald-400 {
+      --tw-gradient-to: #00a7a0 var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), #00a7a0 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+    }
+
+    .to-sky-400,
+    .to-cyan-400,
+    .from-sky-400 {
+      --tw-gradient-to: #56c3e8 var(--tw-gradient-to-position) !important;
+    }
+
+    .from-white {
+      --tw-gradient-from: #ffffff var(--tw-gradient-from-position) !important;
+      --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+    }
+
+    .via-blue-50\/80,
+    .via-blue-50 {
+      --tw-gradient-stops: var(--tw-gradient-from), rgba(0, 91, 172, 0.07) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+    }
+
+    .via-emerald-50\/75 {
+      --tw-gradient-stops: var(--tw-gradient-from), rgba(0, 167, 160, 0.09) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+    }
+
+    .to-violet-50,
+    .to-violet-50\/80 {
+      --tw-gradient-to: rgba(86, 195, 232, 0.10) var(--tw-gradient-to-position) !important;
+    }
+
+    .to-blue-50\/80,
+    .to-blue-50\/70 {
+      --tw-gradient-to: rgba(0, 91, 172, 0.06) var(--tw-gradient-to-position) !important;
+    }
+
+    .to-slate-50,
+    .via-slate-50,
+    .from-slate-50 {
+      --tw-gradient-to: rgba(245, 247, 250, 1) var(--tw-gradient-to-position) !important;
+    }
+
+    /* 導覽列滾動效果 */
+    .nav-scrolled {
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+      border-color: rgba(148, 163, 184, 0.18);
+    }
+
+    /* 區塊進場動畫 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Canvas 疊層 */
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.72;
+    }
+
+    /* 漢堡按鈕動畫 */
+    .menu-line {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+
+    .menu-open .line-1 {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-open .line-2 {
+      opacity: 0;
+    }
+
+    .menu-open .line-3 {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    @media (max-width: 767px) {
+      body::before {
+        background-size: 28px 28px;
+      }
+
+      .blob {
+        filter: blur(58px);
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-slate-200 selection:text-slate-900">
+  <!-- 背景柔光 -->
+  <div class="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
+    <div class="blob left-[-8%] top-[6%] h-72 w-72 bg-[rgba(86,195,232,0.28)]"></div>
+    <div class="blob right-[-10%] top-[18%] h-80 w-80 bg-[rgba(0,91,172,0.16)]"></div>
+    <div class="blob left-[30%] bottom-[-8%] h-72 w-72 bg-[rgba(0,167,160,0.16)]"></div>
+  </div>
+
+  <!-- 導覽列 -->
+  <header class="fixed inset-x-0 top-0 z-50 px-4 py-4 md:px-8">
+    <nav
+      id="navbar"
+      class="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/70 bg-white/65 px-5 py-3 backdrop-blur-md transition-all duration-300 md:px-7"
+    >
+      <a href="#home" class="min-w-0">
+        <div class="display-font truncate text-sm font-bold tracking-[0.18em] text-slate-900 md:text-base">
+          蘇柏誠 Po-Cheng Su
+        </div>
+        <div class="truncate text-xs text-slate-500">AI 科技專家</div>
+      </a>
+
+      <div class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
+        <a class="transition hover:text-blue-600" href="#home">首頁</a>
+        <a class="transition hover:text-blue-600" href="#about">關於我</a>
+        <a class="transition hover:text-blue-600" href="#services">AI 解決方案</a>
+        <a class="transition hover:text-blue-600" href="#experience">專業履歷</a>
+        <a class="transition hover:text-blue-600" href="#contact">聯絡我</a>
+      </div>
+
+      <button
+        id="menu-toggle"
+        class="relative flex h-11 w-11 items-center justify-center rounded-full border border-slate-200/80 bg-white/80 text-slate-700 md:hidden"
+        aria-label="切換選單"
+        aria-expanded="false"
+      >
+        <span class="sr-only">切換選單</span>
+        <span class="menu-line line-1 absolute h-0.5 w-5 rounded-full bg-current"></span>
+        <span class="menu-line line-2 absolute h-0.5 w-5 rounded-full bg-current"></span>
+        <span class="menu-line line-3 absolute h-0.5 w-5 translate-y-2 rounded-full bg-current"></span>
+      </button>
+    </nav>
+
+    <div
+      id="mobile-menu"
+      class="mx-auto mt-3 hidden max-w-7xl overflow-hidden rounded-3xl border border-white/75 bg-white/80 px-5 py-5 shadow-glow backdrop-blur-md md:hidden"
+    >
+      <div class="flex flex-col gap-4 text-sm font-medium text-slate-700">
+        <a class="mobile-link transition hover:text-blue-600" href="#home">首頁</a>
+        <a class="mobile-link transition hover:text-blue-600" href="#about">關於我</a>
+        <a class="mobile-link transition hover:text-blue-600" href="#services">AI 解決方案</a>
+        <a class="mobile-link transition hover:text-blue-600" href="#experience">專業履歷</a>
+        <a class="mobile-link transition hover:text-blue-600" href="#contact">聯絡我</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative">
+    <!-- Hero 首頁 -->
+    <section id="home" class="relative isolate overflow-hidden px-4 pt-28 md:px-8 md:pt-36">
+      <div class="mx-auto grid min-h-screen max-w-7xl items-center gap-16 pb-20 lg:grid-cols-[1.2fr_0.8fr]">
+        <div class="relative z-10 reveal">
+          <div class="mb-6 inline-flex items-center gap-3 rounded-full border border-blue-100 bg-white/80 px-4 py-2 text-sm text-slate-600 shadow-sm backdrop-blur">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_20px_rgba(242,140,40,0.45)]"></span>
+            Elegant AI Tech for Industry Transformation
+          </div>
+          <h1 class="max-w-4xl text-4xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-6xl xl:text-7xl">
+            <span id="typewriter" class="type-cursor display-font block bg-gradient-to-r from-slate-900 via-blue-700 to-violet-700 bg-clip-text text-transparent"></span>
+          </h1>
+          <p class="mt-8 max-w-3xl text-lg leading-8 text-slate-600 md:text-xl">
+            資料科學專家 × 數位轉型引路人。深耕鋼鐵製造、產學雙端，用數據與 AI 科技共創未來可能。
+          </p>
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <a
+              href="#contact"
+              class="cta-button hover-lift glass-card inline-flex h-16 min-w-[280px] items-center justify-center rounded-full px-8 text-base font-semibold text-blue-700"
+            >
+              <span class="cta-label">預約諮詢</span>
+              <span class="cta-status">Status: Ready to Connect</span>
+            </a>
+            <div class="rounded-full border border-slate-200/80 bg-white/70 px-5 py-3 text-sm text-slate-500 backdrop-blur-md">
+              Python / LLM / GCP / Smart Manufacturing
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 reveal lg:justify-self-end">
+          <div class="glass-card hover-lift relative rounded-[2rem] p-6 md:p-8">
+            <div class="mb-6 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.28em] text-blue-600">AI Advisor Dashboard</p>
+                <h2 class="mt-2 text-2xl font-bold text-slate-900">產業洞察與技術轉譯</h2>
+              </div>
+              <div class="rounded-2xl border border-white/80 bg-white/80 px-3 py-2 text-xs text-slate-500 shadow-sm">
+                Live Strategy View
+              </div>
+            </div>
+
+            <div class="grid gap-4">
+              <div class="rounded-3xl border border-white/80 bg-gradient-to-r from-blue-50 via-white to-violet-50 p-5">
+                <div class="mb-3 flex items-center justify-between text-sm text-slate-500">
+                  <span>轉型成熟度</span>
+                  <span class="font-semibold text-blue-700">87%</span>
+                </div>
+                <div class="h-3 overflow-hidden rounded-full bg-slate-100">
+                  <div class="h-full w-[87%] rounded-full bg-gradient-to-r from-blue-600 via-violet-500 to-emerald-400"></div>
+                </div>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="rounded-3xl border border-white/80 bg-white/80 p-5 shadow-sm">
+                  <div class="text-sm text-slate-500">核心能力矩陣</div>
+                  <div class="mt-3 space-y-3 text-sm">
+                    <div class="flex items-center justify-between">
+                      <span>資料科學</span>
+                      <span class="font-semibold text-slate-900">Expert</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>LLM 佈署</span>
+                      <span class="font-semibold text-slate-900">Applied</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>智慧製造</span>
+                      <span class="font-semibold text-slate-900">Strategic</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-3xl border border-white/80 bg-white/80 p-5 shadow-sm">
+                  <div class="text-sm text-slate-500">合作模式</div>
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">顧問規劃</span>
+                    <span class="rounded-full bg-violet-50 px-3 py-1 text-xs font-medium text-violet-700">教育培訓</span>
+                    <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">落地實作</span>
+                  </div>
+                  <p class="mt-4 text-sm leading-7 text-slate-500">
+                    以精準診斷、技術整合與團隊賦能，打造企業可持續進化的 AI 能力。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <canvas id="particle-canvas" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <!-- About 區塊 -->
+    <section id="about" class="px-4 py-20 md:px-8 md:py-28">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal max-w-3xl">
+          <p class="section-title text-sm font-semibold uppercase tracking-[0.3em] text-blue-600">About Me</p>
+          <h2 class="mt-5 text-3xl font-bold tracking-tight text-slate-950 md:text-5xl">
+            數位轉型引路人，讓 AI 從想像走進產線與決策現場
+          </h2>
+          <p class="mt-6 text-lg leading-8 text-slate-600">
+            您好，我是蘇柏誠。目前深耕於鋼鐵製造業擔任核心研究人員，同時也是一名穿梭於產學兩端、致力於推動數位轉型的資料科學專家。
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+          <div class="glass-card hover-lift reveal rounded-[2rem] p-7 md:p-10">
+            <p class="text-base leading-8 text-slate-600">
+              在資料科學與人工智慧領域，我已累積了 8 年的扎實實務年資。我深信，數據的價值不僅在於精準的預測，更在於如何將複雜的演算法，轉化為傳統與現代產業中觸手可及的商業決策與生產綜效。因此，我始終站在技術的前沿，專精於 Python 程式開發、大型語言模型（LLM）的應用部署，以及雲端架構（GCP）的整合實踐。
+            </p>
+            <div class="mt-8 h-px w-full bg-gradient-to-r from-blue-100 via-slate-200 to-violet-100"></div>
+            <h3 class="mt-8 text-2xl font-bold text-slate-900">
+              核心優勢：跨界思維，用數據解構多元產業
+            </h3>
+            <p class="mt-4 text-base leading-8 text-slate-600">
+              我的核心優勢在於「跨領域的洞察力與落地執行力」。在過去主持與參與的眾多產業專案中，我的足跡跨越了金融、化工、醫療、網路廣告、彩妝、出版、高教以及文教等八大截然不同的產業領域。無論是嚴謹的醫療數據分析、高頻變動的網路廣告投放，還是傳統製造業的智慧化升級，我都能精準轉譯產業痛點，以創新的資料科學思維，為企業打造量身維護的解決方案。
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <span class="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700">金融</span>
+              <span class="rounded-full border border-violet-100 bg-violet-50 px-4 py-2 text-sm font-medium text-violet-700">化工</span>
+              <span class="rounded-full border border-emerald-100 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-700">醫療</span>
+              <span class="rounded-full border border-sky-100 bg-sky-50 px-4 py-2 text-sm font-medium text-sky-700">網路廣告</span>
+              <span class="rounded-full border border-pink-100 bg-pink-50 px-4 py-2 text-sm font-medium text-pink-700">彩妝</span>
+              <span class="rounded-full border border-amber-100 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-700">出版</span>
+              <span class="rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700">高教</span>
+              <span class="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">文教</span>
+            </div>
+          </div>
+
+          <div class="grid gap-6">
+            <div class="glass-card hover-lift reveal rounded-[2rem] p-7">
+              <div class="grid gap-5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                <div class="rounded-3xl bg-white/80 p-5 text-center shadow-sm">
+                  <div class="stat-number display-font text-4xl font-bold text-blue-700" data-target="8">0</div>
+                  <div class="mt-2 text-sm text-slate-500">年實務年資</div>
+                </div>
+                <div class="rounded-3xl bg-white/80 p-5 text-center shadow-sm">
+                  <div class="stat-number display-font text-4xl font-bold text-violet-700" data-target="8">0</div>
+                  <div class="mt-2 text-sm text-slate-500">跨界產業</div>
+                </div>
+                <div class="rounded-3xl bg-white/80 p-5 text-center shadow-sm">
+                  <div class="stat-number display-font text-4xl font-bold text-emerald-600" data-target="1000">0</div>
+                  <div class="mt-2 text-sm text-slate-500">培育人才</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card hover-lift reveal rounded-[2rem] p-7">
+              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-slate-500">Key Expertise</p>
+              <div class="mt-5 space-y-4">
+                <div class="rounded-3xl border border-white/80 bg-white/80 p-4">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-slate-600">Python 程式開發</span>
+                    <span class="font-semibold text-slate-900">98%</span>
+                  </div>
+                  <div class="mt-3 h-2 rounded-full bg-slate-100">
+                    <div class="h-2 w-[98%] rounded-full bg-gradient-to-r from-blue-600 to-sky-400"></div>
+                  </div>
+                </div>
+                <div class="rounded-3xl border border-white/80 bg-white/80 p-4">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-slate-600">LLM 應用部署</span>
+                    <span class="font-semibold text-slate-900">95%</span>
+                  </div>
+                  <div class="mt-3 h-2 rounded-full bg-slate-100">
+                    <div class="h-2 w-[95%] rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-400"></div>
+                  </div>
+                </div>
+                <div class="rounded-3xl border border-white/80 bg-white/80 p-4">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-slate-600">GCP 雲端整合</span>
+                    <span class="font-semibold text-slate-900">92%</span>
+                  </div>
+                  <div class="mt-3 h-2 rounded-full bg-slate-100">
+                    <div class="h-2 w-[92%] rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services 區塊 -->
+    <section id="services" class="px-4 py-20 md:px-8 md:py-28">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal max-w-3xl">
+          <p class="section-title text-sm font-semibold uppercase tracking-[0.3em] text-blue-600">AI Solutions</p>
+          <h2 class="mt-5 text-3xl font-bold tracking-tight text-slate-950 md:text-5xl">
+            次世代 AI 智慧缺陷檢測方案
+          </h2>
+          <p class="mt-6 text-lg leading-8 text-slate-600">
+            在追求極致良率與高效生產的製造浪潮中，傳統的人工檢測已無法滿足高速度、高精度的產線需求。我們結合先進的高階光學檢測技術（AOI）與頂尖的 AI 深度學習工具。
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-3">
+          <article class="glass-card hover-lift reveal rounded-[2rem] p-7">
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-lg font-bold text-blue-700">1</div>
+            <h3 class="mt-6 text-2xl font-bold text-slate-900">瓶頸診斷</h3>
+            <p class="mt-4 text-base leading-8 text-slate-600">
+              專家團隊深入產線，進行全面性的瓶頸診斷，透過現場流程、影像特徵與品檢節點的盤點，快速定位缺陷風險來源。
+            </p>
+            <div class="mt-6 rounded-3xl bg-blue-50/80 p-4 text-sm leading-7 text-blue-800">
+              問題發現不只停留在表象，而是建立可量化、可追蹤的改善地圖。
+            </div>
+          </article>
+
+          <article class="glass-card hover-lift reveal rounded-[2rem] p-7">
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-50 text-lg font-bold text-violet-700">2</div>
+            <h3 class="mt-6 text-2xl font-bold text-slate-900">一體化軟硬整合</h3>
+            <p class="mt-4 text-base leading-8 text-slate-600">
+              從光學鏡頭與光源的硬體選型，到後端 AI 演算法與管理系統開發的一體化規劃，形成完整且可維運的智慧檢測架構。
+            </p>
+            <div class="mt-6 rounded-3xl bg-violet-50/80 p-4 text-sm leading-7 text-violet-800">
+              透過光學影像精準捕捉與 AI 特徵自主識別，鎖定微米級刮痕、形變與隱蔽瑕疵。
+            </div>
+          </article>
+
+          <article class="glass-card hover-lift reveal rounded-[2rem] p-7">
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-lg font-bold text-emerald-700">3</div>
+            <h3 class="mt-6 text-2xl font-bold text-slate-900">團隊技術賦能</h3>
+            <p class="mt-4 text-base leading-8 text-slate-600">
+              打破黑盒子，同步協助企業團隊建立技術認知，賦能企業掌握從「發現問題」到「自主解決問題」的核心能力。
+            </p>
+            <div class="mt-6 rounded-3xl bg-emerald-50/80 p-4 text-sm leading-7 text-emerald-800">
+              不只是導入工具，更是完成智慧製造轉型與良率躍升的內化工程。
+            </div>
+          </article>
+        </div>
+
+        <div class="glass-card reveal mt-8 rounded-[2rem] p-8 md:p-10">
+          <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <div>
+              <h3 class="text-2xl font-bold text-slate-900">我們的核心差異：全方位專業規劃與全面賦能</h3>
+              <p class="mt-5 text-base leading-8 text-slate-600">
+                我們提供的絕非單一工具的買賣，而是結合高階 AOI 與 AI 深度學習的完整策略。從現場導入到演算法迭代，每一個環節都以企業真實需求為核心。
+              </p>
+            </div>
+            <div class="grid gap-4">
+              <div class="rounded-3xl border border-white/80 bg-white/80 p-5">
+                <div class="text-sm font-semibold text-slate-900">高速度、高精度、零盲點</div>
+                <p class="mt-2 text-sm leading-7 text-slate-500">
+                  達成全自動、即時且全面的精準檢測，讓人工檢測的限制被系統性取代。
+                </p>
+              </div>
+              <div class="rounded-3xl border border-white/80 bg-white/80 p-5">
+                <div class="text-sm font-semibold text-slate-900">從硬體到系統的一體化規劃</div>
+                <p class="mt-2 text-sm leading-7 text-slate-500">
+                  確保設備、模型與管理平台協同運作，避免單點最適卻整體失衡。
+                </p>
+              </div>
+              <div class="rounded-3xl border border-white/80 bg-white/80 p-5">
+                <div class="text-sm font-semibold text-slate-900">企業可持續自主優化</div>
+                <p class="mt-2 text-sm leading-7 text-slate-500">
+                  讓團隊具備持續調校與改善能力，而不是永遠依賴外部支援。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience 區塊 -->
+    <section id="experience" class="px-4 py-20 md:px-8 md:py-28">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal max-w-3xl">
+          <p class="section-title text-sm font-semibold uppercase tracking-[0.3em] text-blue-600">Education & Training</p>
+          <h2 class="mt-5 text-3xl font-bold tracking-tight text-slate-950 md:text-5xl">
+            知識傳承與產學履歷，讓技術真正被理解與使用
+          </h2>
+          <p class="mt-6 text-lg leading-8 text-slate-600">
+            結合實戰經驗與理論架構，協助無數在職專業人士與學子跨越技術門檻，掌握 AI 時代的關鍵能力。
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+          <div class="glass-card hover-lift reveal rounded-[2rem] p-7 md:p-8">
+            <div class="relative pl-10">
+              <div class="timeline-line"></div>
+
+              <div class="relative mb-8">
+                <div class="absolute left-[-2.5rem] top-1 h-4 w-4 rounded-full border-4 border-blue-100 bg-blue-600"></div>
+                <p class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">Industry</p>
+                <h3 class="mt-2 text-xl font-bold text-slate-900">業界授課</h3>
+                <p class="mt-3 text-base leading-8 text-slate-600">
+                  受邀擔任中華電信、資策會、工研院等多個國家級與指標性單位的資料科學課程講師。
+                </p>
+              </div>
+
+              <div class="relative mb-8">
+                <div class="absolute left-[-2.5rem] top-1 h-4 w-4 rounded-full border-4 border-violet-100 bg-violet-600"></div>
+                <p class="text-sm font-semibold uppercase tracking-[0.25em] text-violet-600">Academia</p>
+                <h3 class="mt-2 text-xl font-bold text-slate-900">學界授課</h3>
+                <p class="mt-3 text-base leading-8 text-slate-600">
+                  於雲林科技大學講授科學應用課程，串連學術養成與產業實務，讓學習與落地不再脫節。
+                </p>
+              </div>
+
+              <div class="relative">
+                <div class="absolute left-[-2.5rem] top-1 h-4 w-4 rounded-full border-4 border-emerald-100 bg-emerald-500"></div>
+                <p class="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-600">Vision</p>
+                <h3 class="mt-2 text-xl font-bold text-slate-900">教學願景</h3>
+                <p class="mt-3 text-base leading-8 text-slate-600">
+                  以可理解、可實作、可延伸的方式，協助人才建立從資料思維到 AI 應用的完整能力鏈。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid gap-6">
+            <div class="glass-card hover-lift reveal rounded-[2rem] p-7 md:p-8">
+              <p class="text-sm font-semibold uppercase tracking-[0.25em] text-slate-500">Core Belief</p>
+              <h3 class="mt-4 text-3xl font-bold text-slate-900">專業深耕、持續創新、值得信賴</h3>
+              <p class="mt-5 text-base leading-8 text-slate-600">
+                每一次授課、顧問合作與技術導入，都不只是完成一個任務，而是為組織建立更長期、更穩健的能力基礎。
+              </p>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2">
+              <div class="glass-card hover-lift reveal rounded-[2rem] p-7">
+                <h4 class="text-lg font-bold text-slate-900">業界價值</h4>
+                <p class="mt-3 text-sm leading-7 text-slate-600">
+                  將複雜技術語言轉譯為企業可採取的策略與流程，讓組織真正看見 AI 投資回報。
+                </p>
+              </div>
+
+              <div class="glass-card hover-lift reveal rounded-[2rem] p-7">
+                <h4 class="text-lg font-bold text-slate-900">學界價值</h4>
+                <p class="mt-3 text-sm leading-7 text-slate-600">
+                  讓理論模型不止於課堂，而是延伸到真實世界問題分析、系統設計與跨域合作。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact 區塊 -->
+    <section id="contact" class="px-4 pb-24 pt-20 md:px-8 md:pb-32 md:pt-28">
+      <div class="mx-auto max-w-7xl">
+        <div class="glass-card reveal overflow-hidden rounded-[2.4rem] p-8 md:p-12">
+          <div class="grid gap-10 lg:grid-cols-[1fr_0.95fr] lg:items-end">
+            <div>
+              <p class="section-title text-sm font-semibold uppercase tracking-[0.3em] text-blue-600">Contact</p>
+              <h2 class="mt-5 text-3xl font-bold tracking-tight text-slate-950 md:text-5xl">
+                攜手共創 AI 未來新可能
+              </h2>
+              <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
+                無論您正在尋找技術轉型的顧問夥伴，亦或是期待一場兼具深度與廣度的資料科學培訓，我都期待與您攜手。
+              </p>
+            </div>
+
+            <div class="space-y-6">
+              <!-- 社群圖示：以 dependencies 視覺風格排列 -->
+              <div class="rounded-[2rem] border border-white/80 bg-gradient-to-br from-white via-slate-50 to-blue-50/70 p-6 shadow-glow">
+                <div class="mb-4 flex items-center gap-3">
+                  <div class="rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+                    Dependencies
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">🔗 多元社群連結</p>
+                    <p class="text-xs text-slate-500">像套件依賴清單一樣，快速找到我的公開交流節點</p>
+                  </div>
+                </div>
+
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <a
+                    href="https://aistudy.pse.is/linemdsgroup"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover-lift group flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white/85 px-4 py-4 transition"
+                  >
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+                      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+                        <path d="M19.365 9.969c0-3.712-3.722-6.732-8.298-6.732S2.77 6.257 2.77 9.969c0 3.328 2.952 6.116 6.94 6.643.27.058.639.178.733.409.084.209.055.538.027.75l-.12.718c-.037.212-.17.831.729.453.899-.379 4.851-2.857 6.62-4.891h-.001c1.223-1.341 1.667-2.703 1.667-4.082zm-10.01 1.8H7.704a.228.228 0 0 1-.228-.228V8.298c0-.126.102-.228.228-.228h.456c.126 0 .228.102.228.228v2.856h.967c.126 0 .228.102.228.228v.159a.228.228 0 0 1-.228.228zm1.338-.228a.228.228 0 0 1-.228.228h-.456a.228.228 0 0 1-.228-.228V8.298c0-.126.102-.228.228-.228h.456c.126 0 .228.102.228.228v3.243zm3.584 0a.228.228 0 0 1-.228.228h-.456a.229.229 0 0 1-.186-.095l-1.627-2.226v2.093a.228.228 0 0 1-.228.228h-.456a.228.228 0 0 1-.228-.228V8.298c0-.126.102-.228.228-.228h.456c.073 0 .141.035.184.094l1.629 2.229V8.298c0-.126.102-.228.228-.228h.456c.126 0 .228.102.228.228v3.243zm2.73-2.657a.228.228 0 0 1-.228.228h-.967v.548h.967c.126 0 .228.102.228.228v.159a.228.228 0 0 1-.228.228h-.967v.548h.967c.126 0 .228.102.228.228v.159a.228.228 0 0 1-.228.228h-1.651a.228.228 0 0 1-.228-.228V8.298c0-.126.102-.228.228-.228h1.651c.126 0 .228.102.228.228v.159z"/>
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="font-semibold text-slate-900">💬 LINE</p>
+                      <p class="truncate text-xs text-slate-500">aistudy.pse.is/linemdsgroup</p>
+                    </div>
+                  </a>
+
+                  <a
+                    href="https://www.facebook.com/bc.su.210293/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover-lift group flex items-center gap-3 rounded-2xl border border-blue-100 bg-white/85 px-4 py-4 transition"
+                  >
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+                        <path d="M13.5 21v-7.26H16l.375-2.91H13.5V8.97c0-.84.234-1.413 1.44-1.413H16.5V4.953c-.27-.036-1.197-.117-2.277-.117-2.25 0-3.789 1.373-3.789 3.894v2.1H8v2.91h2.434V21h3.066z"/>
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="font-semibold text-slate-900">👍 Facebook</p>
+                      <p class="truncate text-xs text-slate-500">facebook.com/bc.su.210293</p>
+                    </div>
+                  </a>
+
+                  <a
+                    href="https://www.linkedin.com/in/pocheng-su-63bbb4213/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover-lift group flex items-center gap-3 rounded-2xl border border-sky-100 bg-white/85 px-4 py-4 transition"
+                  >
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-50 text-sky-700">
+                      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+                        <path d="M6.94 8.5A1.56 1.56 0 1 1 6.94 5.38 1.56 1.56 0 0 1 6.94 8.5zM5.5 9.75h2.88V18H5.5V9.75zm4.68 0h2.76v1.13h.04c.38-.73 1.33-1.5 2.74-1.5 2.93 0 3.47 1.93 3.47 4.44V18h-2.88v-3.69c0-.88-.02-2.01-1.23-2.01-1.24 0-1.43.97-1.43 1.95V18h-2.87V9.75z"/>
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="font-semibold text-slate-900">💼 LinkedIn</p>
+                      <p class="truncate text-xs text-slate-500">linkedin.com/in/pocheng-su-63bbb4213</p>
+                    </div>
+                  </a>
+
+                  <a
+                    href="https://github.com/egg82413"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover-lift group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/85 px-4 py-4 transition"
+                  >
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-700">
+                      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true">
+                        <path d="M12 .5C5.65.5.5 5.76.5 12.25c0 5.19 3.3 9.59 7.88 11.14.58.11.79-.26.79-.57 0-.28-.01-1.03-.02-2.03-3.2.71-3.88-1.58-3.88-1.58-.52-1.36-1.28-1.72-1.28-1.72-1.05-.74.08-.73.08-.73 1.16.08 1.77 1.23 1.77 1.23 1.03 1.82 2.7 1.29 3.36.99.11-.77.4-1.29.73-1.59-2.55-.3-5.23-1.3-5.23-5.81 0-1.28.45-2.33 1.18-3.15-.12-.3-.51-1.52.11-3.16 0 0 .96-.31 3.14 1.21a10.65 10.65 0 0 1 5.72 0c2.17-1.52 3.13-1.21 3.13-1.21.62 1.64.23 2.86.11 3.16.73.82 1.18 1.87 1.18 3.15 0 4.52-2.69 5.5-5.25 5.8.41.36.78 1.08.78 2.18 0 1.58-.01 2.85-.01 3.24 0 .31.21.69.8.57A11.77 11.77 0 0 0 23.5 12.25C23.5 5.76 18.35.5 12 .5z"/>
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="font-semibold text-slate-900">🧠 GitHub</p>
+                      <p class="truncate text-xs text-slate-500">github.com/egg82413</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <div class="grid gap-6 xl:grid-cols-2">
+                <div class="rounded-[2rem] border border-white/80 bg-gradient-to-br from-white via-emerald-50/75 to-blue-50/80 p-6 shadow-violet">
+                  <div class="rounded-[1.7rem] border border-white/80 bg-white/80 p-6 backdrop-blur-md">
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-blue-600 text-white shadow-emerald">
+                        Form
+                      </div>
+                      <div>
+                        <p class="text-sm text-slate-500">📝 填寫需求表單</p>
+                        <p class="text-lg font-bold text-slate-900">Google Form Intake</p>
+                      </div>
+                    </div>
+                    <p class="mt-5 text-sm leading-7 text-slate-600">
+                      若您已經有明確需求、專案輪廓或培訓方向，歡迎先填寫表單，我將更快速理解您的目標與現況。
+                    </p>
+                    <a
+                      href="https://forms.gle/DCuJtkadTnvfaSz26"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover-lift glass-card mt-6 inline-flex w-full items-center justify-center rounded-full px-6 py-4 text-base font-semibold text-emerald-700"
+                    >
+                      📝 前往填寫需求表單
+                    </a>
+                  </div>
+                </div>
+
+                <div class="rounded-[2rem] border border-white/80 bg-gradient-to-br from-white via-blue-50/80 to-violet-50/80 p-6 shadow-violet">
+                  <div class="rounded-[1.7rem] border border-white/80 bg-white/80 p-6 backdrop-blur-md">
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-glow">
+                        AI
+                      </div>
+                      <div>
+                        <p class="text-sm text-slate-500">📅 預約顧問會談</p>
+                        <p class="text-lg font-bold text-slate-900">Google Calendar Consultation</p>
+                      </div>
+                    </div>
+                    <p class="mt-5 text-sm leading-7 text-slate-600">
+                      點擊下方按鈕，直接開啟預約頁面，安排一場專注於智慧製造、AI 導入與資料科學培訓的深度交流。
+                    </p>
+                    <a
+                      href="https://calendar.app.google/JmLA5UQZ1iLhuVQA9"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover-lift glass-card mt-6 inline-flex w-full items-center justify-center rounded-full px-6 py-4 text-base font-semibold text-blue-700"
+                    >
+                      🚀 立即預約諮詢時段
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* 導覽列、打字機、數字動畫、區塊進場與 Canvas 粒子特效 */
+    document.addEventListener("DOMContentLoaded", () => {
+      const typewriterEl = document.getElementById("typewriter");
+      const typeText = "相逢即是有緣，把握每個當下";
+      let typeIndex = 0;
+
+      function runTypewriter() {
+        if (!typewriterEl) return;
+        if (typeIndex <= typeText.length) {
+          typewriterEl.textContent = typeText.slice(0, typeIndex);
+          typeIndex += 1;
+          setTimeout(runTypewriter, typeIndex < 6 ? 120 : 90);
+        }
+      }
+
+      runTypewriter();
+
+      const navbar = document.getElementById("navbar");
+      const menuToggle = document.getElementById("menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+
+      function updateNavbar() {
+        if (!navbar) return;
+        if (window.scrollY > 18) {
+          navbar.classList.add("nav-scrolled");
+        } else {
+          navbar.classList.remove("nav-scrolled");
+        }
+      }
+
+      function toggleMenu(forceClose = false) {
+        if (!menuToggle || !mobileMenu) return;
+        const shouldOpen = forceClose ? false : mobileMenu.classList.contains("hidden");
+        mobileMenu.classList.toggle("hidden", !shouldOpen);
+        menuToggle.classList.toggle("menu-open", shouldOpen);
+        menuToggle.setAttribute("aria-expanded", String(shouldOpen));
+      }
+
+      if (menuToggle) {
+        menuToggle.addEventListener("click", () => toggleMenu());
+      }
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => toggleMenu(true));
+      });
+
+      window.addEventListener("scroll", updateNavbar, { passive: true });
+      updateNavbar();
+
+      const revealElements = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      revealElements.forEach((element) => revealObserver.observe(element));
+
+      const statElements = document.querySelectorAll(".stat-number");
+      const statObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = Number(el.dataset.target || 0);
+            const duration = 1400;
+            const start = performance.now();
+
+            function animate(now) {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const value = Math.floor(target * eased);
+              el.textContent = `${value}+`;
+              if (progress < 1) {
+                requestAnimationFrame(animate);
+              } else {
+                el.textContent = `${target}+`;
+              }
+            }
+
+            requestAnimationFrame(animate);
+            statObserver.unobserve(el);
+          });
+        },
+        { threshold: 0.45 }
+      );
+
+      statElements.forEach((element) => statObserver.observe(element));
+
+      /* 平滑滾動對應固定導覽列高度 */
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (event) => {
+          const targetId = anchor.getAttribute("href");
+          if (!targetId || targetId === "#") return;
+          const target = document.querySelector(targetId);
+          if (!target) return;
+          event.preventDefault();
+          const offset = 104;
+          const targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: targetTop, behavior: "smooth" });
+        });
+      });
+
+      /* Canvas 粒子背景 */
+      const canvas = document.getElementById("particle-canvas");
+      const heroSection = document.getElementById("home");
+      if (canvas && heroSection) {
+        const ctx = canvas.getContext("2d");
+        let width = 0;
+        let height = 0;
+        let animationId = 0;
+        let particles = [];
+
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function getParticleCount() {
+          if (window.innerWidth < 640) return 26;
+          if (window.innerWidth < 1024) return 38;
+          return 56;
+        }
+
+        function resizeCanvas() {
+          const rect = heroSection.getBoundingClientRect();
+          const ratio = Math.min(window.devicePixelRatio || 1, 1.6);
+          width = Math.floor(rect.width);
+          height = Math.floor(rect.height);
+          canvas.width = Math.floor(width * ratio);
+          canvas.height = Math.floor(height * ratio);
+          canvas.style.width = `${width}px`;
+          canvas.style.height = `${height}px`;
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          initParticles();
+        }
+
+        function initParticles() {
+          const count = getParticleCount();
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: (Math.random() - 0.5) * 0.28,
+            r: Math.random() * 1.8 + 0.7
+          }));
+        }
+
+        function drawConnections() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < particles.length; i += 1) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(86, 195, 232, 0.28)";
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j += 1) {
+              const q = particles[j];
+              const dx = p.x - q.x;
+              const dy = p.y - q.y;
+              const distance = Math.sqrt(dx * dx + dy * dy);
+              const maxDistance = window.innerWidth < 768 ? 90 : 132;
+
+              if (distance < maxDistance) {
+                const alpha = 1 - distance / maxDistance;
+                const gradient = ctx.createLinearGradient(p.x, p.y, q.x, q.y);
+                gradient.addColorStop(0, `rgba(0, 91, 172, ${alpha * 0.18})`);
+                gradient.addColorStop(1, `rgba(0, 167, 160, ${alpha * 0.15})`);
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+
+          animationId = requestAnimationFrame(drawConnections);
+        }
+
+        let resizeTimer = 0;
+        function debounceResize() {
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(() => {
+            resizeCanvas();
+          }, 180);
+        }
+
+        resizeCanvas();
+
+        if (!prefersReducedMotion) {
+          drawConnections();
+        } else {
+          ctx.clearRect(0, 0, width, height);
+        }
+
+        window.addEventListener("resize", debounceResize, { passive: true });
+        window.addEventListener("beforeunload", () => cancelAnimationFrame(animationId), { passive: true });
+      }
+    });
+  </script>
+</body>
+</html>
